@@ -1,0 +1,101 @@
+seed,successful_algorithms,best_finish,winner_finish,best_distance,winner_distance,best_p1_avg,winner_p1_avg,best_p3_avg,winner_p3_avg
+33000,4,197,Regret-2,819,Auction,93.869565,Auction,32.058824,Auction
+33001,4,204,Hungarian V4,891,Hungarian V4,112.333333,Regret-2,40.454545,Hungarian V4
+33002,4,212,Hungarian V4,902,Regret-2,108,Auction,40.631579,Hungarian V4
+33003,4,198,Hungarian V4,846,Hungarian V4,97.44,Auction,32.533333,Hungarian V4
+33004,4,203,Regret-2,877,Regret-2,114,Regret-2,42.304348,Hungarian V4
+33005,4,185,Hungarian V4,819,Hungarian V4,104.545455,Hungarian V4,36.055556,Hungarian V4
+33006,4,213,Hungarian V4,906,Hungarian V3,104.434783,Hungarian V3,38.705882,Hungarian V4
+33007,4,212,Hungarian V4,861,Hungarian V4,106.347826,Hungarian V4,33,Hungarian V4
+33008,4,203,Auction,829,Auction,109.285714,Auction,35.789474,Auction
+33009,4,213,Auction,968,Auction,102.518519,Auction,30.692308,Hungarian V4
+33010,4,225,Auction,986,Auction,131,Auction,50,Hungarian V4
+33011,4,194,Auction,876,Hungarian V4,110.454545,Auction,36.444444,Hungarian V4
+33012,4,219,Hungarian V4,906,Hungarian V4,111.9,Hungarian V3,42.75,Hungarian V4
+33013,4,186,Hungarian V4,801,Hungarian V3,95.043478,Hungarian V3,33.294118,Hungarian V3
+33014,4,191,Hungarian V3,824,Regret-2,93.631579,Hungarian V3,42,Regret-2
+33015,4,200,Hungarian V4,865,Hungarian V4,101.333333,Hungarian V3,26.875,Hungarian V4
+33016,4,227,Auction,895,Auction,103.52381,Auction,28.210526,Auction
+33017,4,210,Regret-2,910,Regret-2,105.5,Regret-2,38.0625,Hungarian V4
+33018,4,196,Hungarian V4,867,Hungarian V4,102.5,Hungarian V4,38.166667,Hungarian V4
+33019,4,194,Hungarian V4,848,Hungarian V4,109.565217,Hungarian V4,40.352941,Hungarian V4
+33020,4,191,Hungarian V3,830,Hungarian V3,104.473684,Hungarian V3,32.52381,Hungarian V4
+33021,4,196,Hungarian V4,837,Hungarian V4,99.217391,Auction,36.117647,Hungarian V4
+33022,4,185,Auction,811,Regret-2,103.941176,Regret-2,36.521739,Hungarian V4
+33023,4,218,Auction,975,Auction,113.958333,Auction,38.5,Auction
+33024,4,209,Auction,928,Regret-2,115.181818,Hungarian V4,40.666667,Hungarian V4
+33025,4,199,Regret-2,883,Hungarian V3,107.73913,Hungarian V3,39.235294,Hungarian V4
+33026,4,224,Hungarian V4,1002,Auction,109.307692,Hungarian V4,33,Hungarian V4
+33027,4,211,Auction,889,Auction,105.8125,Auction,47.416667,Auction
+33028,4,190,Regret-2,778,Regret-2,89.043478,Regret-2,37.705882,Auction
+33029,4,206,Auction,866,Auction,103,Auction,37.117647,Auction
+33030,4,203,Auction,881,Hungarian V3,106.294118,Regret-2,44.826087,Regret-2
+33031,4,203,Regret-2,891,Regret-2,110.190476,Regret-2,35.578947,Regret-2
+33032,4,187,Hungarian V4,839,Hungarian V4,94.875,Auction,30.625,Hungarian V4
+33033,4,213,Auction,893,Regret-2,104.285714,Regret-2,47.894737,Hungarian V4
+33034,4,187,Hungarian V4,804,Regret-2,88.521739,Regret-2,31.176471,Hungarian V4
+33035,4,180,Hungarian V4,779,Hungarian V4,87.708333,Hungarian V4,35.6875,Hungarian V4
+33036,4,218,Regret-2,948,Hungarian V4,118.913043,Hungarian V4,44.882353,Hungarian V4
+33037,4,205,Hungarian V4,923,Hungarian V4,117.315789,Auction,43.047619,Hungarian V4
+33038,4,209,Regret-2,909,Hungarian V4,120.833333,Auction,45.545455,Hungarian V4
+33039,4,209,Auction,902,Auction,109.136364,Auction,37.5,Hungarian V4
+33040,4,192,Auction,829,Auction,98.434783,Regret-2,25.529412,Hungarian V4
+33041,4,204,Auction,912,Hungarian V3,118.444444,Auction,43.590909,Hungarian V3
+33042,4,195,Auction,871,Auction,117.071429,Auction,43.5,Auction
+33043,4,187,Hungarian V4,842,Hungarian V4,104.526316,Auction,44.52381,Hungarian V4
+33044,4,210,Regret-2,892,Hungarian V3,114.631579,Hungarian V3,35.380952,Hungarian V4
+33045,4,222,Auction,941,Auction,122.1875,Auction,48.625,Hungarian V4
+33046,4,195,Auction,856,Regret-2,100.416667,Auction,38.125,Hungarian V4
+33047,4,210,Regret-2,887,Auction,110.863636,Regret-2,38.444444,Hungarian V4
+33048,4,205,Auction,891,Auction,104.28,Hungarian V4,32.133333,Hungarian V4
+33049,4,210,Hungarian V3,902,Hungarian V3,104.333333,Hungarian V3,49.909091,Auction
+33050,4,190,Hungarian V4,787,Hungarian V3,88.478261,Hungarian V3,31.294118,Hungarian V4
+33051,4,219,Hungarian V3,973,Auction,122.05,Hungarian V3,47.6,Hungarian V4
+33052,4,228,Auction,925,Auction,106.72,Auction,42.933333,Hungarian V4
+33053,4,239,Regret-2,1047,Auction,114.185185,Auction,50.538462,Hungarian V4
+33054,4,183,Auction,795,Regret-2,82.481481,Regret-2,26.307692,Regret-2
+33055,4,199,Auction,873,Auction,103.454545,Auction,32.944444,Auction
+33056,4,176,Hungarian V4,772,Hungarian V4,94.590909,Hungarian V4,33.611111,Hungarian V4
+33057,4,197,Hungarian V4,837,Hungarian V4,101.695652,Hungarian V4,35.529412,Hungarian V4
+33058,4,191,Auction,802,Regret-2,77.612903,Regret-2,28.222222,Hungarian V4
+33059,4,196,Hungarian V3,843,Hungarian V3,107.823529,Hungarian V3,44.086957,Hungarian V3
+33060,4,212,Hungarian V3,900,Hungarian V3,99.576923,Hungarian V3,39.857143,Hungarian V4
+33061,4,196,Auction,817,Auction,88.666667,Auction,33.0625,Hungarian V4
+33062,4,196,Regret-2,869,Regret-2,109.142857,Regret-2,46.263158,Hungarian V4
+33063,4,215,Auction,940,Auction,140.285714,Auction,49.769231,Auction
+33064,4,210,Auction,885,Auction,110.173913,Auction,32.352941,Hungarian V4
+33065,4,227,Auction,955,Hungarian V4,128.75,Auction,45.041667,Hungarian V4
+33066,4,225,Hungarian V4,982,Auction,122,Auction,46.333333,Hungarian V4
+33067,4,187,Auction,847,Auction,93.25,Auction,30.375,Hungarian V4
+33068,4,206,Hungarian V4,891,Hungarian V4,122.684211,Hungarian V4,37.619048,Hungarian V4
+33069,4,226,Auction,978,Hungarian V4,114.681818,Auction,39.222222,Hungarian V4
+33070,4,191,Hungarian V3,829,Auction,97.181818,Auction,36.277778,Hungarian V4
+33071,4,202,Regret-2,880,Regret-2,99.541667,Regret-2,38.5,Hungarian V4
+33072,4,215,Auction,940,Hungarian V4,121.421053,Hungarian V3,46.047619,Hungarian V4
+33073,4,207,Auction,911,Hungarian V3,113.478261,Hungarian V3,32,Hungarian V3
+33074,4,204,Regret-2,881,Regret-2,106.428571,Regret-2,40.631579,Hungarian V4
+33075,4,206,Auction,900,Auction,107.782609,Auction,36.764706,Hungarian V3
+33076,4,200,Auction,883,Auction,108.181818,Auction,37.277778,Hungarian V4
+33077,4,209,Hungarian V4,922,Hungarian V4,106.52,Hungarian V4,30.8,Hungarian V4
+33078,4,207,Hungarian V4,892,Hungarian V4,115.368421,Hungarian V4,35.666667,Hungarian V4
+33079,4,228,Auction,964,Auction,123,Auction,47.25,Auction
+33080,4,205,Hungarian V4,905,Hungarian V4,100.259259,Hungarian V4,30.384615,Hungarian V4
+33081,4,233,Hungarian V4,973,Regret-2,112.72,Hungarian V4,38.8,Hungarian V4
+33082,4,197,Regret-2,864,Hungarian V3,107.714286,Hungarian V3,38.315789,Auction
+33083,4,204,Hungarian V4,905,Hungarian V4,103.26087,Hungarian V4,38.764706,Hungarian V4
+33084,4,198,Auction,811,Auction,103.611111,Hungarian V3,42.363636,Hungarian V3
+33085,4,210,Hungarian V4,890,Hungarian V4,109.695652,Auction,37.705882,Hungarian V4
+33086,4,193,Hungarian V4,841,Hungarian V4,104.047619,Regret-2,41.736842,Regret-2
+33087,4,224,Hungarian V4,964,Hungarian V4,107.6,Hungarian V3,28.666667,Hungarian V4
+33088,4,235,Auction,988,Auction,114.434783,Auction,42.411765,Auction
+33089,4,226,Hungarian V4,986,Hungarian V4,134.947368,Auction,49.666667,Hungarian V4
+33090,4,197,Hungarian V4,841,Hungarian V4,91.2,Hungarian V4,27.133333,Hungarian V4
+33091,4,204,Hungarian V4,879,Hungarian V4,97.8,Hungarian V4,35.733333,Hungarian V4
+33092,4,211,Hungarian V4,940,Hungarian V4,98.481481,Hungarian V4,30.153846,Hungarian V4
+33093,4,226,Auction,965,Auction,128.714286,Auction,44.736842,Hungarian V4
+33094,4,202,Auction,881,Auction,99.9,Auction,40.95,Hungarian V4
+33095,4,188,Regret-2,792,Auction,92.708333,Regret-2,37,Auction
+33096,4,210,Regret-2,906,Hungarian V4,118.470588,Hungarian V4,38.26087,Hungarian V4
+33097,4,217,Auction,892,Auction,100.666667,Auction,29.9375,Auction
+33098,4,208,Regret-2,876,Regret-2,98.16,Regret-2,32,Auction
+33099,4,206,Auction,908,Auction,113.45,Auction,38.05,Hungarian V4

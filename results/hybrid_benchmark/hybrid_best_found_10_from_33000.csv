@@ -1,0 +1,11 @@
+seed,successful_algorithms,best_finish,winner_finish,best_distance,winner_distance,best_p1_avg,winner_p1_avg,best_p3_avg,winner_p3_avg
+33000,8,197,Regret-2,819,Auction,93.869565,Auction,25.823529,MARL Dynamic 20
+33001,8,204,Hungarian V4,891,Hungarian V4,108,MARL Dynamic 20,40.454545,Hungarian V4
+33002,8,208,Hybrid a=0.50,878,Hybrid a=0.25,100.095238,MARL Dynamic 20,40.631579,Hungarian V4
+33003,8,190,Hybrid a=0.25,846,Hungarian V4,97.44,Auction,32.533333,Hungarian V4
+33004,8,203,Regret-2,877,Regret-2,113.647059,MARL Dynamic 20,42.304348,Hungarian V4
+33005,8,185,Hungarian V4,809,MARL Dynamic 20,99.954545,MARL Dynamic 20,36.055556,Hungarian V4
+33006,8,212,Hybrid a=0.25,906,Hungarian V3,104.434783,Hungarian V3,38.705882,Hungarian V4
+33007,8,207,Hybrid a=0.50,861,Hungarian V4,103.086957,MARL Dynamic 20,33,Hungarian V4
+33008,8,189,Hybrid a=0.25,805,MARL Dynamic 20,90,MARL Dynamic 20,35.631579,Hybrid a=0.50
+33009,8,213,Auction,960,Hybrid a=0.75,102.518519,Auction,30.692308,Hungarian V4

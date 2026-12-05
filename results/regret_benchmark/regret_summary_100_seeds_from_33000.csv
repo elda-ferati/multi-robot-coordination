@@ -1,0 +1,5 @@
+algorithm,runs,successful,collisions_total,errors,avg_finish,avg_distance,avg_p1_avg,avg_p3_avg,avg_runtime_seconds
+Auction,100,100,0,0,213.69,907.86,109.4105,41.9221,0.0825
+Hungarian V3,100,100,0,0,213.94,907.89,109.4133,41.8237,0.0846
+Hungarian V4,100,100,0,0,211.94,904.66,112.4331,38.3373,0.1058
+Regret-2,100,100,0,0,213.21,907.59,109.4278,41.8901,0.1003

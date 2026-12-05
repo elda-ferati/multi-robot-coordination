@@ -1,0 +1,101 @@
+seed,successful_algorithms,best_finish,winner_finish,best_distance,winner_distance,best_p1_avg,winner_p1_avg,best_p3_avg,winner_p3_avg
+33000,8,197,Regret-2,819,Auction,93.869565,Auction,25.823529,MARL Dynamic 20
+33001,8,204,Hungarian V4,891,Hungarian V4,108,MARL Dynamic 20,40.454545,Hungarian V4
+33002,8,208,Hybrid a=0.50,878,Hybrid a=0.25,100.095238,MARL Dynamic 20,40.631579,Hungarian V4
+33003,8,190,Hybrid a=0.25,846,Hungarian V4,97.44,Auction,32.533333,Hungarian V4
+33004,8,203,Regret-2,877,Regret-2,113.647059,MARL Dynamic 20,42.304348,Hungarian V4
+33005,8,185,Hungarian V4,809,MARL Dynamic 20,99.954545,MARL Dynamic 20,36.055556,Hungarian V4
+33006,8,212,Hybrid a=0.25,906,Hungarian V3,104.434783,Hungarian V3,38.705882,Hungarian V4
+33007,8,207,Hybrid a=0.50,861,Hungarian V4,103.086957,MARL Dynamic 20,33,Hungarian V4
+33008,8,189,Hybrid a=0.25,805,MARL Dynamic 20,90,MARL Dynamic 20,35.631579,Hybrid a=0.50
+33009,8,213,Auction,960,Hybrid a=0.75,102.518519,Auction,30.692308,Hungarian V4
+33010,8,225,Auction,986,Auction,121.428571,MARL Dynamic 20,50,Hungarian V4
+33011,8,194,Auction,861,MARL Dynamic 20,98.590909,MARL Dynamic 20,36.444444,Hungarian V4
+33012,8,219,Hungarian V4,906,Hungarian V4,110,MARL Dynamic 20,42.75,Hungarian V4
+33013,8,186,Hungarian V4,801,Hungarian V3,90.217391,MARL Dynamic 20,33.294118,Hungarian V3
+33014,8,191,Hungarian V3,824,Regret-2,93.631579,Hungarian V3,42,Regret-2
+33015,8,200,Hungarian V4,865,Hungarian V4,101.333333,Hungarian V3,26.875,Hungarian V4
+33016,8,196,Hybrid a=0.25,823,Hybrid a=0.25,98.52381,Hybrid a=0.25,28.210526,Auction
+33017,8,205,MARL Dynamic 20,903,MARL Dynamic 20,105.5,Regret-2,38.0625,Hungarian V4
+33018,8,196,Hungarian V4,857,MARL Dynamic 20,97.954545,MARL Dynamic 20,36.222222,MARL Dynamic 20
+33019,8,194,Hungarian V4,848,Hungarian V4,93.652174,MARL Dynamic 20,40.352941,Hungarian V4
+33020,8,191,Hungarian V3,830,Hungarian V3,104.473684,Hungarian V3,32.52381,Hungarian V4
+33021,8,196,Hungarian V4,837,Hungarian V4,97.304348,MARL Dynamic 20,36.117647,Hungarian V4
+33022,8,185,Auction,811,Regret-2,103.941176,Regret-2,36.521739,Hungarian V4
+33023,8,218,Auction,975,Auction,104.708333,MARL Dynamic 20,38.5,Auction
+33024,8,209,Auction,928,Regret-2,110.909091,MARL Dynamic 20,40.666667,Hungarian V4
+33025,8,199,MARL Dynamic 20,873,MARL Dynamic 20,98.434783,MARL Dynamic 20,39.235294,Hungarian V4
+33026,8,224,Hungarian V4,1002,Auction,102.730769,MARL Dynamic 20,33,Hungarian V4
+33027,8,211,Auction,889,Auction,102.3125,MARL Dynamic 20,47.416667,Auction
+33028,8,175,Hybrid a=0.25,774,MARL Dynamic 20,82.652174,MARL Dynamic 20,37.588235,Hybrid a=0.50
+33029,8,199,Hybrid a=0.25,866,Auction,103,Auction,37.117647,Auction
+33030,8,203,Auction,881,Hungarian V3,97.470588,MARL Dynamic 20,44.391304,Hybrid a=0.25
+33031,8,203,Regret-2,891,Regret-2,105.047619,MARL Dynamic 20,35.578947,Regret-2
+33032,8,187,Hungarian V4,839,Hungarian V4,90.75,MARL Dynamic 20,30.625,Hungarian V4
+33033,8,213,Auction,893,Regret-2,104.285714,Regret-2,47.894737,Hungarian V4
+33034,8,187,Hungarian V4,804,Regret-2,88.521739,Regret-2,31.176471,Hungarian V4
+33035,8,180,Hungarian V4,779,Hungarian V4,87.708333,Hungarian V4,35.6875,Hungarian V4
+33036,8,218,Regret-2,948,Hungarian V4,114.086957,MARL Dynamic 20,44.882353,Hungarian V4
+33037,8,202,MARL Dynamic 20,890,MARL Dynamic 20,104.894737,MARL Dynamic 20,43.047619,Hungarian V4
+33038,8,202,Hybrid a=0.25,903,Hybrid a=0.25,111.611111,MARL Dynamic 20,45.545455,Hungarian V4
+33039,8,207,Hybrid a=0.50,902,Auction,106.318182,MARL Dynamic 20,37.5,Hungarian V4
+33040,8,192,Auction,824,MARL Dynamic 20,95.173913,MARL Dynamic 20,25,MARL Dynamic 20
+33041,8,204,Auction,912,Hungarian V3,116.888889,MARL Dynamic 20,43.590909,Hungarian V3
+33042,8,195,Auction,868,MARL Dynamic 20,112.642857,MARL Dynamic 20,43.5,Auction
+33043,8,187,Hungarian V4,842,Hungarian V4,104.526316,Auction,44.52381,Hungarian V4
+33044,8,210,Regret-2,888,MARL Dynamic 20,112.157895,MARL Dynamic 20,35.380952,Hungarian V4
+33045,8,212,Hybrid a=0.25,902,MARL Dynamic 20,108.0625,MARL Dynamic 20,48.625,Hungarian V4
+33046,8,186,MARL Dynamic 20,810,MARL Dynamic 20,91.583333,MARL Dynamic 20,38.125,Hungarian V4
+33047,8,210,MARL Dynamic 20,887,Auction,110.863636,Regret-2,38.444444,Hungarian V4
+33048,8,205,Auction,890,MARL Dynamic 20,103.2,MARL Dynamic 20,32.133333,Hungarian V4
+33049,8,210,Hungarian V3,850,MARL Dynamic 20,98.777778,MARL Dynamic 20,49.318182,MARL Dynamic 20
+33050,8,190,Hungarian V4,787,Hungarian V3,88.478261,Hungarian V3,31.294118,Hungarian V4
+33051,8,219,Hungarian V3,973,Auction,122.05,Hungarian V3,47.6,Hungarian V4
+33052,8,195,MARL Dynamic 20,855,MARL Dynamic 20,82.84,MARL Dynamic 20,42.933333,Hungarian V4
+33053,8,227,Hybrid a=0.75,983,MARL Dynamic 20,102.666667,MARL Dynamic 20,47.384615,Hybrid a=0.25
+33054,8,183,Auction,791,MARL Dynamic 20,79.555556,MARL Dynamic 20,26.307692,Regret-2
+33055,8,199,Auction,873,Auction,103.454545,Auction,32.944444,Auction
+33056,8,176,Hungarian V4,772,Hungarian V4,91.590909,MARL Dynamic 20,33.611111,Hungarian V4
+33057,8,197,Hungarian V4,837,Hungarian V4,101.695652,Hungarian V4,35.529412,Hungarian V4
+33058,8,182,MARL Dynamic 20,802,Regret-2,71.096774,MARL Dynamic 20,28.222222,Hungarian V4
+33059,8,196,Hungarian V3,843,Hungarian V3,107.823529,Hungarian V3,44.086957,Hungarian V3
+33060,8,205,Hybrid a=0.50,900,Hungarian V3,88.807692,MARL Dynamic 20,39.857143,Hungarian V4
+33061,8,196,Auction,817,Auction,88.666667,Auction,33.0625,Hungarian V4
+33062,8,196,Regret-2,869,Regret-2,93.142857,MARL Dynamic 20,46.263158,Hungarian V4
+33063,8,200,Hybrid a=0.25,915,Hybrid a=0.50,135.142857,Hybrid a=0.25,49.769231,Auction
+33064,8,199,Hybrid a=0.25,885,Auction,110.173913,Auction,32.352941,Hungarian V4
+33065,8,205,MARL Dynamic 20,924,MARL Dynamic 20,117.6875,MARL Dynamic 20,45.041667,Hungarian V4
+33066,8,225,Hungarian V4,982,Auction,122,Auction,46.333333,Hungarian V4
+33067,8,187,Auction,847,Auction,93.25,Auction,30.375,Hungarian V4
+33068,8,206,Hungarian V4,891,Hungarian V4,122.684211,Hungarian V4,37.619048,Hungarian V4
+33069,8,223,Hybrid a=0.50,932,MARL Dynamic 20,103.409091,MARL Dynamic 20,39.222222,Hungarian V4
+33070,8,191,Hungarian V3,829,Auction,97.181818,Auction,36.277778,Hungarian V4
+33071,8,202,Regret-2,880,Regret-2,90.833333,MARL Dynamic 20,38.5,Hungarian V4
+33072,8,215,Auction,933,Hybrid a=0.25,117.789474,MARL Dynamic 20,46.047619,Hungarian V4
+33073,8,207,Auction,907,MARL Dynamic 20,110.043478,MARL Dynamic 20,32,Hungarian V3
+33074,8,186,Hybrid a=0.25,829,Hybrid a=0.25,96.380952,MARL Dynamic 20,40.631579,Hungarian V4
+33075,8,206,Auction,896,MARL Dynamic 20,99.173913,MARL Dynamic 20,35.588235,MARL Dynamic 20
+33076,8,200,Auction,883,Auction,108.181818,Auction,37.277778,Hungarian V4
+33077,8,209,Hungarian V4,922,Hungarian V4,98.56,MARL Dynamic 20,30.8,Hungarian V4
+33078,8,207,Hungarian V4,892,Hungarian V4,114,MARL Dynamic 20,35.666667,Hungarian V4
+33079,8,228,Auction,964,Auction,123,Auction,47,Hybrid a=0.25
+33080,8,205,Hungarian V4,905,Hungarian V4,95.555556,MARL Dynamic 20,30.384615,Hungarian V4
+33081,8,233,Hungarian V4,973,Regret-2,112.72,Hungarian V4,36.666667,Hybrid a=0.25
+33082,8,197,Regret-2,864,Hungarian V3,98.047619,MARL Dynamic 20,38.315789,Auction
+33083,8,204,Hungarian V4,905,Hungarian V4,98.826087,MARL Dynamic 20,38.764706,Hungarian V4
+33084,8,192,Hybrid a=0.75,811,Auction,103.611111,Hungarian V3,41.409091,Hybrid a=0.25
+33085,8,210,Hungarian V4,890,Hungarian V4,109.695652,Auction,37.705882,Hungarian V4
+33086,8,193,Hungarian V4,841,Hungarian V4,99.142857,MARL Dynamic 20,41.736842,Regret-2
+33087,8,224,Hungarian V4,964,Hungarian V4,107.6,Hungarian V3,28.666667,Hungarian V4
+33088,8,222,MARL Dynamic 20,967,MARL Dynamic 20,107.521739,MARL Dynamic 20,42.411765,Auction
+33089,8,226,Hungarian V4,986,Hungarian V4,133.789474,MARL Dynamic 20,49.666667,Hungarian V4
+33090,8,197,Hungarian V4,841,Hungarian V4,84,MARL Dynamic 20,27.133333,Hungarian V4
+33091,8,204,Hungarian V4,879,Hungarian V4,97.8,Hungarian V4,33.466667,MARL Dynamic 20
+33092,8,211,Hungarian V4,940,Hungarian V4,96.481481,MARL Dynamic 20,30.153846,Hungarian V4
+33093,8,222,Hybrid a=0.25,965,Auction,114.238095,MARL Dynamic 20,44.736842,Hungarian V4
+33094,8,202,Auction,881,Auction,94.25,MARL Dynamic 20,40.95,Hungarian V4
+33095,8,185,Hybrid a=0.25,792,Auction,88.916667,MARL Dynamic 20,36.75,Hybrid a=0.25
+33096,8,210,Regret-2,905,MARL Dynamic 20,118.470588,Hungarian V4,38.26087,Hungarian V4
+33097,8,186,Hybrid a=0.75,829,MARL Dynamic 20,94.458333,MARL Dynamic 20,28.625,Hybrid a=0.75
+33098,8,208,Regret-2,876,Regret-2,98.16,Regret-2,32,Auction
+33099,8,206,Auction,904,MARL Dynamic 20,103.9,MARL Dynamic 20,38.05,Hungarian V4

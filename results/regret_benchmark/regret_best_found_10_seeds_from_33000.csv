@@ -1,0 +1,11 @@
+seed,successful_algorithms,best_finish,winner_finish,best_distance,winner_distance,best_p1_avg,winner_p1_avg,best_p3_avg,winner_p3_avg
+33000,4,197,Regret-2,819,Auction,93.869565,Auction,32.058824,Auction
+33001,4,204,Hungarian V4,891,Hungarian V4,112.333333,Regret-2,40.454545,Hungarian V4
+33002,4,212,Hungarian V4,902,Regret-2,108,Auction,40.631579,Hungarian V4
+33003,4,198,Hungarian V4,846,Hungarian V4,97.44,Auction,32.533333,Hungarian V4
+33004,4,203,Regret-2,877,Regret-2,114,Regret-2,42.304348,Hungarian V4
+33005,4,185,Hungarian V4,819,Hungarian V4,104.545455,Hungarian V4,36.055556,Hungarian V4
+33006,4,213,Hungarian V4,906,Hungarian V3,104.434783,Hungarian V3,38.705882,Hungarian V4
+33007,4,212,Hungarian V4,861,Hungarian V4,106.347826,Hungarian V4,33,Hungarian V4
+33008,4,203,Auction,829,Auction,109.285714,Auction,35.789474,Auction
+33009,4,213,Auction,968,Auction,102.518519,Auction,30.692308,Hungarian V4
