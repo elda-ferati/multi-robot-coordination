@@ -1,7 +1,7 @@
 r"""Iterative Best-So-Far tracking over existing multi-robot benchmark runs.
 
 Run from project root:
-    .\.venv\Scripts\python.exe best_so_far_tracking.py
+    .\.venv\Scripts\python.exe experiments/best_so_far_tracking.py
 
 Reads results/final_marl_dynamic_benchmark.csv (read-only).
 Writes NEW outputs in results/best_so_far_tracking/.
@@ -19,7 +19,7 @@ from collections import defaultdict
 from pathlib import Path
 from statistics import mean
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 INPUT = ROOT / "results" / "final_marl_dynamic_benchmark.csv"
 OUTPUT = ROOT / "results" / "best_so_far_tracking"
 METRICS = {

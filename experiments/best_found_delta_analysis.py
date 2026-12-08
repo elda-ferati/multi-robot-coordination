@@ -1,7 +1,7 @@
 r"""Best-found / delta analysis for Multi-Robot Coordination.
 
 Run from the project root:
-    .\.venv\Scripts\python.exe best_found_delta_analysis.py
+    .\.venv\Scripts\python.exe experiments/best_found_delta_analysis.py
 
 Reads results/final_marl_dynamic_benchmark.csv and writes three reports to
 results/best_found_analysis/.  Uses only Python's standard library.
@@ -18,7 +18,7 @@ from collections import defaultdict
 from pathlib import Path
 from statistics import mean, median
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 INPUT = ROOT / "results" / "final_marl_dynamic_benchmark.csv"
 OUTPUT = ROOT / "results" / "best_found_analysis"
 METRICS = {

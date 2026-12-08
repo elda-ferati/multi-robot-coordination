@@ -1,7 +1,6 @@
 """Run the existing paired benchmark with the isolated congestion experiment.
 
-Put this file and cooperative_simulation_congestion_experimental.py next to
-cooperative_vs_astar_benchmark.py in the project root. No source changes.
+Run from the repository root with the benchmark in experiments/ and the planner in src/.
 The original A* run remains unchanged. The cooperative run uses the
 experimental class; output is the paired benchmark CSV and terminal log.
 """
@@ -11,13 +10,13 @@ import importlib.util
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent
-SOURCE = ROOT / 'cooperative_simulation_congestion_experimental.py'
-BENCHMARK = ROOT / 'cooperative_vs_astar_benchmark.py'
+ROOT = Path(__file__).resolve().parents[1]
+SOURCE = ROOT / 'src' / 'cooperative_simulation_congestion_experimental.py'
+BENCHMARK = ROOT / 'experiments' / 'cooperative_vs_astar_benchmark.py'
 
 if not SOURCE.is_file() or not BENCHMARK.is_file():
     raise SystemExit('Both cooperative_simulation_congestion_experimental.py and '
-                     'cooperative_vs_astar_benchmark.py must be in the same project root.')
+                     'cooperative_vs_astar_benchmark.py must exist under src/ and experiments/, respectively.')
 
 sys.path.insert(0, str(ROOT / 'src'))
 sys.path.insert(0, str(ROOT))

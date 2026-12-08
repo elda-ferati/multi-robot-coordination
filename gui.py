@@ -22,7 +22,7 @@ from marl_task_policy_v4 import select_task_actions
 from cooperative_simulation_congestion_experimental import CooperativeSimulation
 from recovery_event_triggered import RecoveringEventTriggered
 from robust_event_triggered import RobustEventTriggered
-from scalability_benchmark import create_scenario as create_scaled_warehouse
+from experiments.scalability_benchmark import create_scenario as create_scaled_warehouse
 
 GRID = 20
 CELL = 30

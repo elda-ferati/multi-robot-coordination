@@ -3,14 +3,14 @@ r"""Diagnostic sensitivity test for the existing MARL Dynamic 20 checkpoint.
 Compares unchanged 17-feature observations against neutralized team features
 at INFERENCE time. This is not a retrained ablation or proof of collaboration.
 Does not modify any existing source/model files.
-Run from project root: .\.venv\Scripts\python.exe check_team_feature_sensitivity.py
+Run from project root: .\.venv\Scripts\python.exe experiments/check_team_feature_sensitivity.py
 """
 import csv
 import sys
 from pathlib import Path
 from statistics import mean
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'src'))
 sys.path.insert(0, str(ROOT / 'experiments'))
 

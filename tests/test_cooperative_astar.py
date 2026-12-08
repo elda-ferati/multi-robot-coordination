@@ -1,4 +1,4 @@
-"""Run from project root: .\\.venv\\Scripts\\python.exe src/test_cooperative_astar.py"""
+"""Run from project root: .\\.venv\\Scripts\\python.exe -m tests.test_cooperative_astar"""
 
 from cooperative_astar import ReservationTable, space_time_astar
 from cooperative_simulation import CooperativeSimulation

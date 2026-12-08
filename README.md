@@ -101,10 +101,10 @@ Konfigurimi fillestar mbetet **Spatial A* / MARL Dynamic 20**. Kandidati origjin
 `src/pathfinding.py` përdor heap, kosto të njohura dhe lidhje prindërore. Zgjeron qelizat sipas $f(n)=g(n)+h(n)$, ku $h(n)=|r_n-r_g|+|c_n-c_g|$. Kjo heuristikë është një kufi i poshtëm i distancës në rrjet me katër fqinjë. Kur një raft pengon rrugën direkte, A* gjen një devijim në hartën aktuale. Simulatori hapësinor trajton më pas ndërveprimet mes robotëve me kontrolle lokale dhe yielding.
 
 ### Cooperative A*
-`src/cooperative_astar.py` kërkon në gjendje $(v,t)$ me veprime lëvizjeje ose pritjeje. Tabela ruan rezervime për qelizat dhe brinjët e planeve të zgjedhura më herët. Një robot mund të hyjë në një qelizë të sapoliruar, por nuk mund të kalojë në të njëjtën brinjë në drejtim të kundërt. Renditja e robotëve dhe horizonti mund të fshehin zgjidhje të realizueshme. Baza `cooperative_simulation_congestion_experimental.py` rindërton planin çdo tick.
+`src/cooperative_astar.py` kërkon në gjendje $(v,t)$ me veprime lëvizjeje ose pritjeje. Tabela ruan rezervime për qelizat dhe brinjët e planeve të zgjedhura më herët. Një robot mund të hyjë në një qelizë të sapoliruar, por nuk mund të kalojë në të njëjtën brinjë në drejtim të kundërt. Renditja e robotëve dhe horizonti mund të fshehin zgjidhje të realizueshme. Baza `src/cooperative_simulation_congestion_experimental.py` rindërton planin çdo tick.
 
 ### Event-Triggered Rolling-Horizon Cooperative A*
-`event_triggered_cooperative.py` përdor horizontin 12 dhe ruan deri në katër tick-e të një plani të përbashkët sipas konfigurimit të parazgjedhur. Ndryshimi i objektivit, skadimi, ngecja ose një lëvizje e pavlefshme shkakton rindërtim. Për shembull, një pengesë që hyn në destinacionin e planifikuar e zhvlerëson hapin e radhës. Kjo kursen kërkime kur situata mbetet e qëndrueshme.
+`src/event_triggered_cooperative.py` përdor horizontin 12 dhe ruan deri në katër tick-e të një plani të përbashkët sipas konfigurimit të parazgjedhur. Ndryshimi i objektivit, skadimi, ngecja ose një lëvizje e pavlefshme shkakton rindërtim. Për shembull, një pengesë që hyn në destinacionin e planifikuar e zhvlerëson hapin e radhës. Kjo kursen kërkime kur situata mbetet e qëndrueshme.
 
 ```mermaid
 flowchart TD
@@ -116,10 +116,10 @@ flowchart TD
 ```
 
 ### Cycle Recovery
-`recovery_event_triggered.py` mban një histori të kufizuar me pozicionet e flotës nën të njëjtat objektiva. Kur konfigurimet përsëriten, përparësia e përkohshme lejon një robot të avancojë dhe zinxhiri i bllokuesve zhvendoset drejt një vendi bosh. Në skenarin 94400, robotët lëviznin pa dorëzuar detyra. Rindërtimi i thjeshtë përsëriste ciklin. Çlirimi me zinxhir varet nga disponueshmëria e një qelize bosh.
+`src/recovery_event_triggered.py` mban një histori të kufizuar me pozicionet e flotës nën të njëjtat objektiva. Kur konfigurimet përsëriten, përparësia e përkohshme lejon një robot të avancojë dhe zinxhiri i bllokuesve zhvendoset drejt një vendi bosh. Në skenarin 94400, robotët lëviznin pa dorëzuar detyra. Rindërtimi i thjeshtë përsëriste ciklin. Çlirimi me zinxhir varet nga disponueshmëria e një qelize bosh.
 
 ### Robust Corridor Coordination dhe Goal Rotations
-`robust_event_triggered.py` gjen zinxhirin më të gjatë të brinjëve urë mes hyrjeve të zonave. Lejon vetëm një robot në kalim në një moment dhe përdor prioritetin urgjent mes kandidatëve për hyrje. Mund të lirojë daljen duke zhvendosur një zinxhir drejt një vendi bosh. Një cikël legal me së paku katër qëllime fqinje mund të ekzekutohet në një tick. Kjo zgjidh unazën e mbushur me katër robotë ndërsa një shkëmbim me dy robotë mbetet i ndaluar. Ndryshimet e propozimit kontrollohen në mënyrë atomike dhe prefiksi në cache zhvlerësohet.
+`src/robust_event_triggered.py` gjen zinxhirin më të gjatë të brinjëve urë mes hyrjeve të zonave. Lejon vetëm një robot në kalim në një moment dhe përdor prioritetin urgjent mes kandidatëve për hyrje. Mund të lirojë daljen duke zhvendosur një zinxhir drejt një vendi bosh. Një cikël legal me së paku katër qëllime fqinje mund të ekzekutohet në një tick. Kjo zgjidh unazën e mbushur me katër robotë ndërsa një shkëmbim me dy robotë mbetet i ndaluar. Ndryshimet e propozimit kontrollohen në mënyrë atomike dhe prefiksi në cache zhvlerësohet.
 
 ```mermaid
 flowchart LR
@@ -189,18 +189,18 @@ Nuk u gjet një rubrikë zyrtare në projekt. Tabela lidh objektivat e punës me
 
 | Objektivi | Burimi | Testi dhe evidenca | Kufizimi |
 | --- | --- | --- | --- |
-| Mjedis me disa robotë | `src/environment.py`, `src/simulation.py` | `test_gui_integration.py`, konfigurimi standard me pesë robotë | Rrjet diskret i simuluar |
-| Pengesa dinamike | `src/environment.py`, `event_triggered_cooperative.py` | Testi i zhvlerësimit të planit dhe skenarët e stresit | Trajektoret varen nga pozicionet e robotëve |
+| Mjedis me disa robotë | `src/environment.py`, `src/simulation.py` | `tests/test_gui_integration.py`, konfigurimi standard me pesë robotë | Rrjet diskret i simuluar |
+| Pengesa dinamike | `src/environment.py`, `src/event_triggered_cooperative.py` | Testi i zhvlerësimit të planit dhe skenarët e stresit | Trajektoret varen nga pozicionet e robotëve |
 | Detyra pickup dhe delivery | `src/dynamic_tasks.py`, `src/simulation.py` | Testi i kalimit pickup–delivery, 40/40 në demonstrimin standard | Një pako për robot |
-| Planifikim online A* | `src/pathfinding.py`, `src/cooperative_astar.py` | `src/test_cooperative_astar.py`, planet nga backend-et e GUI-së | Horizont i fundëm dhe renditje prioritare |
-| Shmangie përplasjesh | `event_triggered_cooperative.py`, `robust_event_triggered.py` | Testet e konflikteve në qelizë e brinjë dhe rotacionit | Siguria e lëvizjes nuk garanton përfundim në çdo hartë |
+| Planifikim online A* | `src/pathfinding.py`, `src/cooperative_astar.py` | `tests/test_cooperative_astar.py`, planet nga backend-et e GUI-së | Horizont i fundëm dhe renditje prioritare |
+| Shmangie përplasjesh | `src/event_triggered_cooperative.py`, `src/robust_event_triggered.py` | Testet e konflikteve në qelizë e brinjë dhe rotacionit | Siguria e lëvizjes nuk garanton përfundim në çdo hartë |
 | Auction | `src/auction_allocation.py` | `final_project_check.py`, krahasimi i allocator-ëve | Përzgjedhje greedy |
 | Hungarian | `src/hungarian_v3.py`, `src/hungarian_v4.py` | `final_project_check.py`, rezultatet e V3 dhe V4 | Optimalitet për matricën e dhënë |
-| Prioritet urgjent | `src/hungarian_v4.py` | Testi i preemption në `test_event_triggered_cooperative.py` | Vetëm para marrjes së pakos |
+| Prioritet urgjent | `src/hungarian_v4.py` | Testi i preemption në `tests/test_event_triggered_cooperative.py` | Vetëm para marrjes së pakos |
 | MARL | `src/marl_task_policy_v4.py`, `experiments/train_marl_v4_dynamic.py` | Ngarkim i Dynamic 20 dhe inferencë gjatë testit të GUI-së | Caktim detyrash me arbitrazh qendror |
-| Krahasim eksperimental | `benchmark_event_triggered.py`, `validate_robust_event_triggered.py` | CSV-të e lidhura te rezultatet standarde dhe stresi | Mostra të ndara dhe CPU e varur nga hosti |
+| Krahasim eksperimental | `experiments/benchmark_event_triggered.py`, `experiments/validate_robust_event_triggered.py` | CSV-të e lidhura te rezultatet standarde dhe stresi | Mostra të ndara dhe CPU e varur nga hosti |
 | Kompleksitet | [Analiza](#kompleksiteti) dhe implementimet përkatëse | Kufij të ndarë nga matjet empirike | Kufijtë bazohen në rrjet me shkallë konstante |
-| GUI funksionale | `gui.py`, `algorithm_comparison.py` | `test_gui_integration.py`, zgjedhje backend-i, reset, përmbledhje, eksport | Kërkon Tkinter funksional |
+| GUI funksionale | `gui.py`, `algorithm_comparison.py` | `tests/test_gui_integration.py`, zgjedhje backend-i, reset, përmbledhje, eksport | Kërkon Tkinter funksional |
 
 <a name="metodologjia"></a>
 
@@ -342,21 +342,22 @@ $env:TK_LIBRARY = Join-Path $warehouseTcl 'tk9.0'
 
 ```powershell
 .\.venv\Scripts\python.exe -B final_project_check.py
-.\.venv\Scripts\python.exe -B -m unittest -v test_gui_integration test_event_triggered_cooperative test_recovery_event_triggered test_robust_event_triggered
-.\.venv\Scripts\python.exe -B src/test_cooperative_astar.py
-.\.venv\Scripts\python.exe -B validate_recovery.py --output results/recovery_reproduction.csv
-.\.venv\Scripts\python.exe -B validate_robust_event_triggered.py --output results/robust_reproduction.csv
+.\.venv\Scripts\python.exe -B -m unittest -v tests.test_gui_integration tests.test_event_triggered_cooperative tests.test_recovery_event_triggered tests.test_robust_event_triggered
+.\.venv\Scripts\python.exe -B -m unittest discover -s tests -t .
+.\.venv\Scripts\python.exe -B -m tests.test_cooperative_astar
+.\.venv\Scripts\python.exe -B experiments/validate_recovery.py --output results/recovery_reproduction.csv
+.\.venv\Scripts\python.exe -B experiments/validate_robust_event_triggered.py --output results/robust_reproduction.csv
 ```
 
 Analizat plotësuese dhe eksperimentet e shkallëzimit:
 
 ```powershell
-.\.venv\Scripts\python.exe best_found_delta_analysis.py
-.\.venv\Scripts\python.exe best_so_far_tracking.py
-.\.venv\Scripts\python.exe check_team_feature_sensitivity.py
-.\.venv\Scripts\python.exe controlled_team_ablation.py --episodes 20 --eval-seeds 30
-.\.venv\Scripts\python.exe scalability_benchmark.py --seeds 30
-.\.venv\Scripts\python.exe marl_generalization_benchmark.py --seeds 30
+.\.venv\Scripts\python.exe experiments/best_found_delta_analysis.py
+.\.venv\Scripts\python.exe experiments/best_so_far_tracking.py
+.\.venv\Scripts\python.exe experiments/check_team_feature_sensitivity.py
+.\.venv\Scripts\python.exe experiments/controlled_team_ablation.py --episodes 20 --eval-seeds 30
+.\.venv\Scripts\python.exe experiments/scalability_benchmark.py --seeds 30
+.\.venv\Scripts\python.exe experiments/marl_generalization_benchmark.py --seeds 30
 ```
 
 <a name="demo"></a>
@@ -374,6 +375,12 @@ Analizat plotësuese dhe eksperimentet e shkallëzimit:
 
 ## 17. Struktura e repository-t
 
+- [Nisja e GUI-së](gui.py) · [Konfigurimi dhe varësitë](requirements.txt) · [Kontrolli përfundimtar](final_project_check.py)
+- [Simulatori](src/simulation.py) · [Spatial A*](src/pathfinding.py) · [Cooperative A*](src/cooperative_astar.py) · [Planifikuesi Robust](src/robust_event_triggered.py)
+- [Auction](src/auction_allocation.py) · [Hungarian V4](src/hungarian_v4.py) · [Trajnimi Double DQN](experiments/train_marl_v4_dynamic.py) · [Inferenca MARL](src/marl_task_policy_v4.py)
+- [Eksperimentet](experiments/) · [Testet](tests/) · [Rezultatet e ruajtura](results/) · [Grafikët](docs/images/) · [Checkpoint-et Dynamic](models_v4_dynamic/)
+- [Prototipi Cooperative](docs/README_COOPERATIVE_EXPERIMENT.md) · [Traffic-aware V3](docs/README_V3_SHQIP.md) · [Udhëzuesi historik](docs/archive/INSTALIMI_GUI_FINAL.txt)
+
 ```text
 src/                           Simulatori, allocator-ët, planifikimi, inferenca
 experiments/                   Trajnimi MARL dhe eksperimentet
@@ -383,12 +390,12 @@ docs/images/                    Grafikë të dokumentacionit
 gui.py                         Ndërfaqja Tkinter
 requirements.txt               Varësia PyTorch për CPU
 algorithm_comparison.py        Krahasimi i ruajtur i allocator-ëve
-robust_event_triggered.py       Backend-i opsional Robust
-validate_*.py                  Riprodhimi i validimeve
-test_*.py dhe src/test_*.py      Testet e simulatorit dhe GUI-së
+src/robust_event_triggered.py  Backend-i opsional Robust
+experiments/validate_*.py      Riprodhimi i validimeve
+tests/                         Testet e simulatorit, GUI-së dhe sigurisë
 ```
 
-Burimet dhe testet mbeten në vendndodhjet ekzistuese për të ruajtur importet dhe komandat e riprodhimit. [Manifesti i dorëzimit](#submission-manifest).
+Për testet individuale përdor `python -m tests.test_emri` nga rrënja. Tre module `test_*.py` mbeten në `experiments/` sepse ekspozojnë ndihmës për trajnimin dhe vlerësimin historik. [Manifesti i dorëzimit](#submission-manifest).
 
 <a name="referencat"></a>
 
@@ -400,15 +407,15 @@ Burimet dhe testet mbeten në vendndodhjet ekzistuese për të ruajtur importet 
 - van Hasselt, Guez dhe Silver. *Deep Reinforcement Learning with Double Q-Learning*. [Punimi](https://arxiv.org/abs/1509.06461).
 - *Interferometric_Mission*. Referencë vetëm për organizimin akademik dhe paraqitjen e dokumentacionit. [GitHub](https://github.com/albenaveseli/Interferometric_Mission).
 
-Manifesti më poshtë dokumenton paketimin e arkivit origjinal. Dega e dorëzimit përfshin në Git skedarët e listuar, dy figurat SVG dhe `requirements.txt`, kështu që një clone i degës pas publikimit përmban aplikacionin dhe evidencën.
+Manifesti më poshtë përshkruan skedarët për këtë strukturë. Arkivi akademik i verifikuar ruan strukturën e versionit të publikuar. Dega e dorëzimit përfshin në Git skedarët e listuar, dy figurat SVG dhe `requirements.txt`, kështu që një clone i degës pas publikimit përmban aplikacionin dhe evidencën.
 
 ### Submission manifest
 
-Package all files listed by `git ls-files` from the **current working tree**, so the updated `gui.py` and this README are included. Add the following currently untracked files. This is the bundle for the final application, its tests, and its core planner evidence.
+Package all files listed by `git ls-files` from the **current working tree**, so the updated `gui.py` and this README are included. The following tracked files provide core planner evidence and validation. This is the bundle for the final application, its tests, and its core planner evidence.
 
-- Planner backends: `event_triggered_cooperative.py`, `recovery_event_triggered.py`, `robust_event_triggered.py`.
-- Runners: `benchmark_event_triggered.py`, `stress_event_triggered.py`, `validate_recovery.py`, `validate_robust_event_triggered.py`.
-- Tests: `test_event_triggered_cooperative.py`, `test_recovery_event_triggered.py`, `test_robust_event_triggered.py`, `test_gui_integration.py`.
+- Planner backends: `src/event_triggered_cooperative.py`, `src/recovery_event_triggered.py`, `src/robust_event_triggered.py`.
+- Runners: `experiments/benchmark_event_triggered.py`, `experiments/stress_event_triggered.py`, `experiments/validate_recovery.py`, `experiments/validate_robust_event_triggered.py`.
+- Tests: `tests/test_event_triggered_cooperative.py`, `tests/test_recovery_event_triggered.py`, `tests/test_robust_event_triggered.py`, `tests/test_gui_integration.py`.
 - Evidence under `results/`: `event_triggered_paired_10_from_91000.csv`, `event_triggered_paired_100_from_92000.csv`, `event_triggered_paired_500_from_93000.csv`, `event_triggered_historical.csv`, `event_triggered_stress.csv`, `event_triggered_94400_trace.json`, `event_triggered_recovery_validation.csv`, `event_triggered_robust_validation.csv`.
 
 The tracked files include `src/`, `experiments/`, the saved benchmarks, and all trained models. In particular, retain `models_v4_dynamic/marl_v4_dynamic_episode_20.pt` for GUI inference, `models_v4/marl_v4_episode_100.pt` for the Dynamic 20 training starting point, and `results/final_marl_dynamic_benchmark.csv` for the comparison window. The local virtual environment, old ZIP snapshots, and experimental backup copies are unnecessary for this bundle. Keep the other local research artifacts in the working workspace.

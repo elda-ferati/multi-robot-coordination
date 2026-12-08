@@ -1,8 +1,8 @@
 """Reproduce a Cooperative A* case from cooperative_vs_astar_benchmark.py.
 
 Place this file alongside that benchmark and run:
-    python paired_failure_diagnostic.py --seed 60299
-    python paired_failure_diagnostic.py --seed 60824
+    python experiments/paired_failure_diagnostic.py --seed 60299
+    python experiments/paired_failure_diagnostic.py --seed 60824
 
 No source files, algorithms, or CSV reports are changed.
 """

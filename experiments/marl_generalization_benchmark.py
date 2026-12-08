@@ -1,10 +1,10 @@
 r"""Evaluate a FIXED pretrained MARL Dynamic-20 checkpoint under scalability changes.
 
-Put this script beside scalability_benchmark.py in the project root.
+Run from the repository root.
 
 Examples (PowerShell):
-    .\.venv\Scripts\python.exe marl_generalization_benchmark.py --seeds 10
-    .\.venv\Scripts\python.exe marl_generalization_benchmark.py --seeds 30
+    .\.venv\Scripts\python.exe experiments/marl_generalization_benchmark.py --seeds 10
+    .\.venv\Scripts\python.exe experiments/marl_generalization_benchmark.py --seeds 30
 
 The pretrained checkpoint is used for inference only (no optimization). All
 results are written to results/marl_generalization/; existing benchmarks,
@@ -19,7 +19,7 @@ import statistics
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 import torch

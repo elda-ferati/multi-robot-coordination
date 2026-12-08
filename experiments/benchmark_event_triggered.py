@@ -8,6 +8,9 @@ from pathlib import Path
 import random
 from statistics import mean, median
 from time import perf_counter, process_time
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from event_triggered_cooperative import EventTriggeredCooperative
 from cooperative_simulation_congestion_experimental import CooperativeSimulation

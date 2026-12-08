@@ -2,7 +2,7 @@
 
 Python standard library only. Does not modify algorithms or source CSV.
 Usage:
-    python final_evaluation.py results/congestion_experimental/results/diagnostics/coop_vs_astar_1000_from_60000.csv
+    python experiments/final_evaluation.py results/congestion_experimental/results/diagnostics/coop_vs_astar_1000_from_60000.csv
 """
 from __future__ import annotations
 

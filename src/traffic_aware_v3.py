@@ -5,11 +5,6 @@ Isolated from the stable implementation. Avoids changing src/ or gui.py.
 from __future__ import annotations
 
 from math import inf
-from pathlib import Path
-import sys
-
-ROOT = Path(__file__).resolve().parent
-sys.path.insert(0, str(ROOT / 'src'))
 
 from cooperative_simulation_congestion_experimental import CooperativeSimulation as StableCooperative
 from hungarian_allocation import hungarian

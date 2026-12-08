@@ -1,3 +1,5 @@
+HISTORIK: Udhezimet aktuale jane ne ../../README.md. Mbajtur si reference.
+
 MULTI-ROBOT COORDINATION — GUI FINAL
 
 1) Ne VS Code ruaje gui.py aktual duke e riemertuar gui_previous.py.

@@ -1,7 +1,7 @@
 """Diagnose Cooperative A* incomplete deliveries without changing project code.
 
 Place beside cooperative_smoke_benchmark.py and run:
-  .\\.venv\\Scripts\\python.exe cooperative_failure_diagnostic.py --seed 16
+  .\\.venv\\Scripts\\python.exe experiments/cooperative_failure_diagnostic.py --seed 16
 """
 import argparse
 import random
@@ -9,7 +9,7 @@ import sys
 from collections import Counter, deque
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent / 'src'))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'src'))
 from cooperative_simulation import CooperativeSimulation
 from dynamic_tasks import DynamicTaskGenerator
 

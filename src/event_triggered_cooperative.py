@@ -1,11 +1,8 @@
 """Opt-in rolling-horizon planner for the existing warehouse simulator."""
 
 from collections import Counter, deque
-from pathlib import Path
-import sys
 from time import process_time
 
-sys.path.insert(0, str(Path(__file__).resolve().parent / "src"))
 from cooperative_astar import ReservationTable, space_time_astar
 from cooperative_simulation_congestion_experimental import CooperativeSimulation
 

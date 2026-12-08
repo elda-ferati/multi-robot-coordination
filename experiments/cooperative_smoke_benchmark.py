@@ -1,14 +1,14 @@
 """Preliminary robustness run, NOT a fair comparison to baseline algorithms.
 
-Place this file at project root and the two modules/tests in src/.
-Run: .\\.venv\\Scripts\\python.exe cooperative_smoke_benchmark.py --seeds 10
+Run this benchmark from the repository root.
+Run: .\\.venv\\Scripts\\python.exe experiments/cooperative_smoke_benchmark.py --seeds 10
 """
 import argparse
 import random
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent / 'src'))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'src'))
 from cooperative_simulation import CooperativeSimulation
 from dynamic_tasks import DynamicTaskGenerator
 

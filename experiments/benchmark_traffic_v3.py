@@ -11,7 +11,7 @@ import statistics
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'src'))
 import cooperative_vs_astar_benchmark as bench
 from cooperative_simulation_congestion_experimental import CooperativeSimulation as Stable

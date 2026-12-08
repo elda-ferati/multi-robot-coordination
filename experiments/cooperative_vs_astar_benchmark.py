@@ -1,6 +1,6 @@
 """Controlled paired evaluation: original A* + Hungarian V4 vs prioritized Cooperative A*.
 
-Place at project root alongside controlled_dynamic_wait_benchmark.py.
+Run from the repository root.
 Runs identical task schedule and initial grid/robots/obstacles for each seed.
 Moving obstacle RNG is isolated but trajectories are robot-dependent, NOT replay-identical.
 No project source files or existing reports are modified.
@@ -16,7 +16,7 @@ import sys
 import time
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'src'))
 import simulation
 from cooperative_simulation import CooperativeSimulation
