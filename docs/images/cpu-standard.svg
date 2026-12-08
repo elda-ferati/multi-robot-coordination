@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="325" viewBox="0 0 800 325" role="img" aria-labelledby="title">
+<title id="title">Koha mesatare CPU në ngarkesë standarde</title><desc>Dy eksperimente të ndara. Krahasimi i kohës bëhet brenda secilit grup.</desc>
+<rect width="800" height="325" fill="#f8fafc"/>
+<g font-family="system-ui,sans-serif" fill="#16263d">
+<text x="22" y="31" font-size="22" font-weight="700">Koha mesatare CPU në ngarkesë standarde</text>
+<text x="22" y="55" font-size="13">Dy eksperimente të ndara. Krahasimi i kohës bëhet brenda secilit grup.</text>
+<path d="M282.0 75 V277" stroke="#ccd5e2"/><text x="282.0" y="295" text-anchor="middle" font-size="12">0</text>
+<path d="M401.44444444444446 75 V277" stroke="#ccd5e2"/><text x="401.44444444444446" y="295" text-anchor="middle" font-size="12">0.5</text>
+<path d="M520.8888888888889 75 V277" stroke="#ccd5e2"/><text x="520.8888888888889" y="295" text-anchor="middle" font-size="12">1</text>
+<path d="M640.3333333333333 75 V277" stroke="#ccd5e2"/><text x="640.3333333333333" y="295" text-anchor="middle" font-size="12">1.5</text>
+<text x="22" y="95" font-size="14">500 · Baseline</text><rect x="282" y="78" width="376.9741319444444" height="24" rx="3" fill="#526581"/><text x="666.9741319444445" y="95" font-size="13">1.578</text>
+<text x="22" y="134" font-size="14">500 · Event-Triggered origjinal</text><rect x="282" y="117" width="196.56822916666667" height="24" rx="3" fill="#357aab"/><text x="486.5682291666667" y="134" font-size="13">0.823</text>
+<text x="22" y="173" font-size="14">8 · Baseline</text><rect x="282" y="156" width="278.08159722222223" height="24" rx="3" fill="#526581"/><text x="568.0815972222222" y="173" font-size="13">1.164</text>
+<text x="22" y="212" font-size="14">8 · Cycle Recovery</text><rect x="282" y="195" width="145.10633680555554" height="24" rx="3" fill="#357aab"/><text x="435.10633680555554" y="212" font-size="13">0.607</text>
+<text x="22" y="251" font-size="14">8 · Robust</text><rect x="282" y="234" width="144.63975694444443" height="24" rx="3" fill="#00765f"/><text x="434.63975694444446" y="251" font-size="13">0.605</text>
+<text x="497.0" y="315" text-anchor="middle" font-size="12">Sekonda CPU për skenar</text></g></svg>

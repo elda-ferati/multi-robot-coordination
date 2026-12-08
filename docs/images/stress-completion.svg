@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="247" viewBox="0 0 800 247" role="img" aria-labelledby="title">
+<title id="title">Përfundimi në skenarët e rinj të stresit</title><desc>Dhjetë skenarë identikë për secilën metodë, në pesë konfigurime.</desc>
+<rect width="800" height="247" fill="#f8fafc"/>
+<g font-family="system-ui,sans-serif" fill="#16263d">
+<text x="22" y="31" font-size="22" font-weight="700">Përfundimi në skenarët e rinj të stresit</text>
+<text x="22" y="55" font-size="13">Dhjetë skenarë identikë për secilën metodë, në pesë konfigurime.</text>
+<path d="M282.0 75 V199" stroke="#ccd5e2"/><text x="282.0" y="217" text-anchor="middle" font-size="12">0</text>
+<path d="M368.0 75 V199" stroke="#ccd5e2"/><text x="368.0" y="217" text-anchor="middle" font-size="12">2</text>
+<path d="M454.0 75 V199" stroke="#ccd5e2"/><text x="454.0" y="217" text-anchor="middle" font-size="12">4</text>
+<path d="M540.0 75 V199" stroke="#ccd5e2"/><text x="540.0" y="217" text-anchor="middle" font-size="12">6</text>
+<path d="M626.0 75 V199" stroke="#ccd5e2"/><text x="626.0" y="217" text-anchor="middle" font-size="12">8</text>
+<path d="M712.0 75 V199" stroke="#ccd5e2"/><text x="712.0" y="217" text-anchor="middle" font-size="12">10</text>
+<text x="22" y="95" font-size="14">Baseline</text><rect x="282" y="78" width="258.0" height="24" rx="3" fill="#526581"/><text x="548.0" y="95" font-size="13">6/10</text>
+<text x="22" y="134" font-size="14">Cycle Recovery</text><rect x="282" y="117" width="301.0" height="24" rx="3" fill="#357aab"/><text x="591.0" y="134" font-size="13">7/10</text>
+<text x="22" y="173" font-size="14">Robust</text><rect x="282" y="156" width="430.0" height="24" rx="3" fill="#00765f"/><text x="720.0" y="173" font-size="13">10/10</text>
+<text x="497.0" y="237" text-anchor="middle" font-size="12">Skenarë të përfunduar</text></g></svg>

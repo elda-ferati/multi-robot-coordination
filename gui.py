@@ -19,6 +19,10 @@ from hungarian_v4 import allocate_tasks_hungarian_v4
 from marl_features_v2 import get_team_features
 from marl_model_v2 import MARLQNetworkV2
 from marl_task_policy_v4 import select_task_actions
+from cooperative_simulation_congestion_experimental import CooperativeSimulation
+from recovery_event_triggered import RecoveringEventTriggered
+from robust_event_triggered import RobustEventTriggered
+from scalability_benchmark import create_scenario as create_scaled_warehouse
 
 GRID = 20
 CELL = 30
@@ -27,7 +31,8 @@ COLORS = {
     'background': '#e2e8f0',
     'floor': '#f1f5f9',
     'shelf': '#475569',
-    'robots': ['#2563eb', '#059669', '#7c3aed', '#db2777', '#0891b2'],
+    'robots': ['#2563eb', '#059669', '#7c3aed', '#be185d', '#0e7490',
+               '#9a3412', '#4338ca', '#3f6212', '#a21caf', '#334155'],
     'dynamic': '#ef4444',
     'normal': '#eab308',
     'urgent': '#f97316',
@@ -89,7 +94,50 @@ ALGORITHMS = {
 }
 
 
-def create_scenario(seed):
+PLANNERS = {
+    'Spatial A*': (None, 'Spatial A* with reactive collision avoidance. All four allocators are available.'),
+    'Congestion-aware Cooperative A*': (
+        CooperativeSimulation, 'Space-time reservations rebuilt each tick. Validated with Hungarian V4.',
+    ),
+    'Event-triggered A* with cycle recovery': (
+        RecoveringEventTriggered,
+        'Experimental. Reuses validated moves and shifts blockers when fleet motion repeats. Uses Hungarian V4.',
+    ),
+    'Robust Event-Triggered Cooperative A*': (
+        RobustEventTriggered,
+        'Opt-in. Adds controlled bridge-corridor entry and safe goal rotations. Uses Hungarian V4.',
+    ),
+}
+SCENARIOS = {'20 × 20 · 5 robots': (20, 5), '20 × 20 · 8 robots': (20, 8),
+             '30 × 30 · 10 robots': (30, 10)}
+DEFAULT_PLANNER = next(iter(PLANNERS))
+DEFAULT_SCENARIO = next(iter(SCENARIOS))
+
+
+def create_scenario(seed, planner=DEFAULT_PLANNER, scenario=DEFAULT_SCENARIO, allocator=None):
+    size, count = SCENARIOS[scenario]
+    if size != GRID or count != 5:
+        sim, _ = create_scaled_warehouse(seed, size, size, count)
+    else:
+        sim = create_default_warehouse(seed)
+    planner_class, _ = PLANNERS[planner]
+    if planner_class is not None:
+        if allocator not in (None, allocate_tasks_hungarian_v4):
+            raise ValueError('Cooperative planners require Hungarian V4 in this GUI')
+        cooperative = planner_class(size, size, allocator=allocate_tasks_hungarian_v4)
+        cooperative.environment = sim.environment
+        for robot in sim.robots:
+            if not cooperative.add_robot(robot.robot_id, robot.position):
+                raise RuntimeError(f'Invalid starting cell for robot {robot.robot_id}')
+        sim = cooperative
+    generator = DynamicTaskGenerator(
+        simulation=sim, seed=seed + 10000, interval=5, tasks_per_interval=4,
+        urgent_probability=0.45, max_new_tasks=40,
+    )
+    return sim, generator
+
+
+def create_default_warehouse(seed):
     random.seed(seed)
     sim = simulation.Simulation(rows=GRID, cols=GRID)
 
@@ -112,15 +160,7 @@ def create_scenario(seed):
             sim.environment.add_dynamic_obstacle(row, col)
             break
 
-    generator = DynamicTaskGenerator(
-        simulation=sim,
-        seed=seed + 10000,
-        interval=5,
-        tasks_per_interval=4,
-        urgent_probability=0.45,
-        max_new_tasks=40,
-    )
-    return sim, generator
+    return sim
 
 
 class WarehouseGUI:
@@ -137,12 +177,15 @@ class WarehouseGUI:
         self.sim = None
         self.generator = None
         self.after_id = None
-        self.original_allocator = simulation.allocate_tasks
         self.scenario_seed = None
         self.result_snapshot = None
         self.summary_window = None
 
         self.algorithm = tk.StringVar(value='MARL Dynamic 20')
+        self.planner = tk.StringVar(value=DEFAULT_PLANNER)
+        self.scenario = tk.StringVar(value=DEFAULT_SCENARIO)
+        self.show_routes = tk.BooleanVar(value=True)
+        self.cell = CELL
         self.seed = tk.StringVar(value='100')
         self.speed = tk.IntVar(value=100)
         self.metrics = {}
@@ -164,11 +207,12 @@ class WarehouseGUI:
             font=('Segoe UI', 20, 'bold'),
             bg=COLORS['background'], fg='#0f172a',
         ).pack(pady=(12, 2))
-        tk.Label(
-            self.root, text='Dynamic Warehouse Simulation | 20x20 Grid | 5 Robots',
+        self.scenario_label = tk.Label(
+            self.root,
             font=('Segoe UI', 10),
             bg=COLORS['background'], fg='#475569',
-        ).pack(pady=(0, 12))
+        )
+        self.scenario_label.pack(pady=(0, 12))
 
         # Main area: 20x20 grid left, controls + live metrics right.
         body = tk.Frame(self.root, bg=COLORS['background'])
@@ -203,12 +247,30 @@ class WarehouseGUI:
             window_id, width=e.width
         ))
 
-        self.section_label(panel, 'ALGORITHM')
+        self.section_label(panel, 'PATH PLANNER')
+        self.planner_combo = ttk.Combobox(
+            panel, textvariable=self.planner, values=list(PLANNERS), state='readonly',
+        )
+        self.planner_combo.pack(fill='x', pady=(4, 6))
+        self.planner_combo.bind('<<ComboboxSelected>>', self.select_planner)
+        self.planner_note = tk.Label(panel, bg='white', fg='#475569', wraplength=315,
+                                     justify='left', anchor='w')
+        self.planner_note.pack(fill='x', pady=(0, 8))
+        self.section_label(panel, 'TASK ALLOCATION')
         self.algo_combo = ttk.Combobox(
             panel, textvariable=self.algorithm,
             values=list(ALGORITHMS), state='readonly',
         )
         self.algo_combo.pack(fill='x', pady=(4, 14))
+        self.algo_combo.bind('<<ComboboxSelected>>', lambda _: self.reset())
+        self.section_label(panel, 'WAREHOUSE SIZE')
+        self.scenario_combo = ttk.Combobox(
+            panel, textvariable=self.scenario, values=list(SCENARIOS), state='readonly',
+        )
+        self.scenario_combo.pack(fill='x', pady=(4, 8))
+        self.scenario_combo.bind('<<ComboboxSelected>>', lambda _: self.reset())
+        ttk.Checkbutton(panel, text='Show tentative routes', variable=self.show_routes,
+                        command=self.draw).pack(anchor='w', pady=(0, 8))
 
         self.section_label(panel, 'SCENARIO SEED')
         ttk.Entry(panel, textvariable=self.seed).pack(
@@ -231,7 +293,7 @@ class WarehouseGUI:
         ).pack(fill='x', pady=(0, 8))
 
         ttk.Button(
-            panel, text='Open Algorithm Comparison',
+            panel, text='Saved Allocator Benchmarks',
             command=self.open_algorithm_comparison,
         ).pack(fill='x', pady=(0, 8))
 
@@ -257,9 +319,17 @@ class WarehouseGUI:
             ('step', 'Simulation step'),
             ('completed', 'Completed deliveries'),
             ('urgent', 'Urgent deliveries'),
+            ('normal', 'Normal deliveries'),
+            ('pending', 'Pending deliveries'),
+            ('preemptions', 'Pickup preemptions'),
             ('distance', 'Total distance'),
             ('collisions', 'Collisions'),
-            ('astar', 'A* calls'),
+            ('astar', 'Tracked A* calls'),
+            ('reused', 'Reused ticks'),
+            ('recoveries', 'Cycle recoveries'),
+            ('corridor_admissions', 'Corridor admissions'),
+            ('corridor_interventions', 'Corridor move overrides'),
+            ('goal_rotations', 'Goal rotations'),
             ('yield', 'Yield events'),
         )
         for key, label in metric_items:
@@ -294,27 +364,8 @@ class WarehouseGUI:
 
         cards = tk.Frame(status_area, bg=COLORS['background'])
         cards.pack(fill='x')
-        for index in range(5):
-            rid = index + 1
-            card = tk.Frame(
-                cards, bg='white', bd=1, relief='solid',
-                padx=8, pady=6,
-            )
-            card.grid(row=0, column=index, padx=4, sticky='nsew')
-            cards.grid_columnconfigure(index, weight=1, uniform='robot')
-
-            tk.Label(
-                card, text=f'● Robot {rid}',
-                fg=COLORS['robots'][index], bg='white',
-                font=('Segoe UI', 10, 'bold'), anchor='w',
-            ).pack(fill='x')
-            label = tk.Label(
-                card, text='Idle\nNo task\nPosition: —\nDistance: 0 | Done: 0',
-                bg='white', fg='#334155',
-                font=('Segoe UI', 8), anchor='w', justify='left',
-            )
-            label.pack(fill='x', pady=(4, 0))
-            self.robot_labels[rid] = label
+        self.cards = cards
+        self.build_robot_cards(5)
 
         legend = tk.Frame(self.root, bg=COLORS['background'])
         legend.pack(fill='x', padx=16, pady=(9, 8))
@@ -332,6 +383,45 @@ class WarehouseGUI:
                 font=('Segoe UI', 9, 'bold'),
             ).pack(side='left')
 
+    def build_robot_cards(self, count):
+        cards = self.cards
+        for widget in cards.winfo_children():
+            widget.destroy()
+        self.robot_labels.clear()
+        for index in range(count):
+            rid = index + 1
+            card = tk.Frame(
+                cards, bg='white', bd=1, relief='solid',
+                padx=8, pady=6,
+            )
+            card.grid(row=index // 5, column=index % 5, padx=4, pady=2, sticky='nsew')
+            cards.grid_columnconfigure(index % 5, weight=1, uniform='robot')
+
+            tk.Label(
+                card, text=f'● Robot {rid}',
+                fg=COLORS['robots'][index], bg='white',
+                font=('Segoe UI', 10, 'bold'), anchor='w',
+            ).pack(fill='x')
+            label = tk.Label(
+                card, text='Idle\nNo task\nPosition: —\nDistance: 0 | Done: 0',
+                bg='white', fg='#334155',
+                font=('Segoe UI', 8), anchor='w', justify='left',
+            )
+            label.pack(fill='x', pady=(4, 0))
+            self.robot_labels[rid] = label
+
+    def select_planner(self, _event):
+        if self.planner.get() != DEFAULT_PLANNER:
+            self.algorithm.set('Hungarian V4')
+        self.reset()
+
+    def lock_configuration(self, locked):
+        state = 'disabled' if locked else 'readonly'
+        self.planner_combo.configure(state=state)
+        self.scenario_combo.configure(state=state)
+        self.algo_combo.configure(state=state if self.planner.get() == DEFAULT_PLANNER
+                                  else 'disabled')
+
     def cancel_animation(self):
         if self.after_id is not None:
             self.root.after_cancel(self.after_id)
@@ -343,8 +433,16 @@ class WarehouseGUI:
         self.cancel_animation()
         try:
             seed = int(self.seed.get())
-            new_sim, new_generator = create_scenario(seed)
+            planner = self.planner.get()
+            scenario = self.scenario.get()
+            algorithm = self.algorithm.get()
+            new_sim, new_generator = create_scenario(seed, planner, scenario, ALGORITHMS[algorithm])
             self.sim, self.generator = new_sim, new_generator
+            self.active_configuration = (planner, scenario, algorithm)
+            self.cell = GRID * CELL / self.sim.environment.cols
+            self.scenario_label.configure(text=f'{scenario}  |  Seed {seed}')
+            self.planner_note.configure(text=PLANNERS[planner][1])
+            self.build_robot_cards(len(self.sim.robots))
             self.scenario_seed = seed
             self.result_snapshot = None
             self.summary_button.configure(state='disabled')
@@ -352,10 +450,17 @@ class WarehouseGUI:
             if self.summary_window is not None and self.summary_window.winfo_exists():
                 self.summary_window.destroy()
             self.summary_window = None
-            self.algo_combo.configure(state='readonly')
+            self.lock_configuration(False)
             self.status.config(text='Ready to start', fg='#2563eb')
             self.draw()
         except Exception as exc:
+            self.sim = self.generator = None
+            self.result_snapshot = None
+            self.summary_button.configure(state='disabled')
+            self.export_button.configure(state='disabled')
+            self.lock_configuration(False)
+            self.status.config(text='Scenario could not be loaded', fg='#dc2626')
+            self.draw()
             messagebox.showerror('Reset error', str(exc))
 
     def open_algorithm_comparison(self):
@@ -371,7 +476,7 @@ class WarehouseGUI:
         if self.running or self.finished or self.sim is None:
             return
         self.running = True
-        self.algo_combo.configure(state='disabled')
+        self.lock_configuration(True)
         self.status.config(text='Simulation running', fg='#059669')
         self.animate()
 
@@ -382,9 +487,9 @@ class WarehouseGUI:
             self.status.config(text='Simulation paused', fg='#d97706')
 
     def single_step(self):
-        if self.running or self.finished:
+        if self.running or self.finished or self.sim is None:
             return
-        self.algo_combo.configure(state='disabled')
+        self.lock_configuration(True)
         self.advance()
 
     def animate(self):
@@ -399,13 +504,16 @@ class WarehouseGUI:
 
     def advance(self):
         try:
-            # Limit allocator override to this simulation step.
-            previous_allocator = simulation.allocate_tasks
-            try:
-                simulation.allocate_tasks = ALGORITHMS[self.algorithm.get()]
+            planner, _, algorithm = self.active_configuration
+            if planner == DEFAULT_PLANNER:
+                previous_allocator = simulation.allocate_tasks
+                try:
+                    simulation.allocate_tasks = ALGORITHMS[algorithm]
+                    self.sim.step()
+                finally:
+                    simulation.allocate_tasks = previous_allocator
+            else:
                 self.sim.step()
-            finally:
-                simulation.allocate_tasks = previous_allocator
             if self.sim.time_step <= 50:
                 self.generator.update()
             self.draw()
@@ -439,8 +547,8 @@ class WarehouseGUI:
             messagebox.showerror('Simulation error', str(exc))
 
     def draw_circle(self, row, col, color, radius):
-        cx = col * CELL + CELL / 2
-        cy = row * CELL + CELL / 2
+        cx = col * self.cell + self.cell / 2
+        cy = row * self.cell + self.cell / 2
         self.canvas.create_oval(
             cx - radius, cy - radius, cx + radius, cy + radius,
             fill=color, outline='',
@@ -450,16 +558,17 @@ class WarehouseGUI:
         self.canvas.delete('all')
         if self.sim is None:
             return
-        for row in range(GRID):
-            for col in range(GRID):
-                x1, y1 = col * CELL, row * CELL
+        cell = self.cell
+        for row in range(self.sim.environment.rows):
+            for col in range(self.sim.environment.cols):
+                x1, y1 = col * cell, row * cell
                 color = (
                     COLORS['shelf']
                     if self.sim.environment.grid[row][col] != 0
                     else COLORS['floor']
                 )
                 self.canvas.create_rectangle(
-                    x1, y1, x1 + CELL, y1 + CELL,
+                    x1, y1, x1 + cell, y1 + cell,
                     fill=color, outline='#cbd5e1',
                 )
 
@@ -477,12 +586,16 @@ class WarehouseGUI:
                 color = COLORS['urgent'] if task.priority >= 3 else COLORS['normal']
             self.draw_circle(row, col, color, 5)
 
+        cached_moves = getattr(self.sim, '_moves', ())
         for index, robot in enumerate(self.sim.robots):
-            if not robot.path:
+            if not self.show_routes.get():
+                continue
+            path = robot.path or [move[robot.robot_id] for move in cached_moves]
+            if not path:
                 continue
             coords = []
-            for row, col in [robot.position, *robot.path]:
-                coords.extend((col * CELL + CELL / 2, row * CELL + CELL / 2))
+            for row, col in [robot.position, *path]:
+                coords.extend((col * cell + cell / 2, row * cell + cell / 2))
             if len(coords) >= 4:
                 self.canvas.create_line(
                     *coords,
@@ -496,8 +609,8 @@ class WarehouseGUI:
                 row, col, COLORS['robots'][index % len(COLORS['robots'])], 11
             )
             self.canvas.create_text(
-                col * CELL + CELL / 2,
-                row * CELL + CELL / 2,
+                col * cell + cell / 2,
+                row * cell + cell / 2,
                 text=str(robot.robot_id), fill='white',
                 font=('Segoe UI', 9, 'bold'),
             )
@@ -514,9 +627,18 @@ class WarehouseGUI:
             'step': self.sim.time_step,
             'completed': f'{completed}/{len(tasks)}',
             'urgent': f'{urgent_completed}/{len(urgent)}',
+            'normal': f'{completed - urgent_completed}/{len(tasks) - len(urgent)}',
+            'pending': sum(t.status == 'pending' for t in tasks),
+            'preemptions': sum(getattr(t, 'preemption_count', 0) for t in tasks),
             'distance': self.sim.total_distance,
             'collisions': self.sim.collision_count,
-            'astar': self.sim.astar_calls,
+            'astar': getattr(self.sim, 'cooperative_plans', self.sim.astar_calls)
+                     + getattr(self.sim, 'escape_searches', 0),
+            'reused': getattr(self.sim, 'reused_ticks', '—'),
+            'recoveries': getattr(self.sim, 'livelock_recoveries', '—'),
+            'corridor_admissions': getattr(self.sim, 'corridor_admissions', '—'),
+            'corridor_interventions': getattr(self.sim, 'corridor_interventions', '—'),
+            'goal_rotations': getattr(self.sim, 'goal_rotations', '—'),
             'yield': self.sim.yield_events,
         }
         for key, value in values.items():
@@ -566,7 +688,9 @@ class WarehouseGUI:
             return round(sum(durations) / len(durations), 3) if durations else None
 
         summary = {
-            'algorithm': self.algorithm.get(),
+            'algorithm': self.active_configuration[2],
+            'planner': self.active_configuration[0],
+            'warehouse': self.active_configuration[1],
             'seed': self.scenario_seed,
             'success': bool(success),
             'simulation_steps': self.sim.time_step,
@@ -578,9 +702,17 @@ class WarehouseGUI:
             'urgent_completed': sum(t.status == 'completed' for t in urgent),
             'urgent_total': len(urgent),
             'urgent_avg_steps': group_average(urgent),
+            'pickup_preemptions': sum(getattr(t, 'preemption_count', 0) for t in tasks),
             'total_distance': self.sim.total_distance,
             'collisions': self.sim.collision_count,
             'astar_calls': self.sim.astar_calls,
+            'space_time_calls': getattr(self.sim, 'cooperative_plans', None),
+            'escape_searches': getattr(self.sim, 'escape_searches', None),
+            'reused_ticks': getattr(self.sim, 'reused_ticks', None),
+            'cycle_recoveries': getattr(self.sim, 'livelock_recoveries', None),
+            'corridor_admissions': getattr(self.sim, 'corridor_admissions', None),
+            'corridor_interventions': getattr(self.sim, 'corridor_interventions', None),
+            'goal_rotations': getattr(self.sim, 'goal_rotations', None),
             'replanning_events': self.sim.replanning_events,
             'yield_events': self.sim.yield_events,
             'yield_moves': self.sim.yield_moves,
@@ -625,8 +757,8 @@ class WarehouseGUI:
         window = tk.Toplevel(self.root)
         self.summary_window = window
         window.title('Simulation Summary')
-        window.geometry('535x615')
-        window.minsize(470, 560)
+        window.geometry('620x690')
+        window.minsize(570, 650)
         window.configure(bg='#e2e8f0')
         window.transient(self.root)
 
@@ -648,7 +780,8 @@ class WarehouseGUI:
             return 'N/A' if value is None else str(value)
 
         rows = [
-            ('Algorithm', result['algorithm']),
+            ('Path planner', result['planner']),
+            ('Task allocation', result['algorithm']),
             ('Scenario seed', result['seed']),
             ('Completed deliveries', f"{result['completed_tasks']}/{result['total_tasks']}"),
             ('Simulation steps', result['simulation_steps']),
@@ -658,10 +791,18 @@ class WarehouseGUI:
             ('Average normal delivery (steps)', fmt(result['normal_avg_steps'])),
             ('Urgent deliveries', f"{result['urgent_completed']}/{result['urgent_total']}"),
             ('Average urgent delivery (steps)', fmt(result['urgent_avg_steps'])),
-            ('A* calls', result['astar_calls']),
-            ('Replanning events', result['replanning_events']),
-            ('Yield events', result['yield_events']),
+            ('Spatial A* calls', result['astar_calls'] if result['space_time_calls'] is None
+             else fmt(result['escape_searches'])),
+            ('Space-time A* calls', fmt(result['space_time_calls'])),
+            ('Reused ticks', fmt(result['reused_ticks'])),
+            ('Cycle recoveries', fmt(result['cycle_recoveries'])),
         ]
+        if result['corridor_admissions'] is not None:
+            rows.extend((
+                ('Corridor admissions', result['corridor_admissions']),
+                ('Corridor move overrides', result['corridor_interventions']),
+                ('Goal rotations', result['goal_rotations']),
+            ))
         for label, value in rows:
             line = tk.Frame(content, bg='white')
             line.pack(fill='x', pady=5)
@@ -750,7 +891,6 @@ class WarehouseGUI:
     def close(self):
         self.running = False
         self.cancel_animation()
-        simulation.allocate_tasks = self.original_allocator
         self.root.destroy()
 
 

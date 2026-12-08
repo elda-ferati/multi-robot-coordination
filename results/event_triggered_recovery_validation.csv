@@ -1,0 +1,100 @@
+group,seed,variant,success,completed,steps,distance,urgent_latency,collisions,error,safety,cpu_seconds,planner_calls,stall_rebuilds,cycle_activations,escape_searches,rebuild_reasons,preemptions
+fresh,95000,baseline,True,40,188,859,38.53846153846154,0,,,1.234375,859,0,0,0,{},0
+fresh,95000,original,True,40,205,882,38.53846153846154,0,,,0.6875,412,0,0,0,"{""initial"": 1, ""objective_change"": 69, ""obstacle"": 5, ""reservations_expired"": 17}",0
+fresh,95000,revision,True,40,205,882,38.53846153846154,0,,,0.640625,412,0,0,0,"{""initial"": 1, ""objective_change"": 69, ""obstacle"": 5, ""reservations_expired"": 17}",0
+fresh,95001,original,True,40,216,977,35.13333333333333,0,,,0.671875,434,0,0,0,"{""initial"": 1, ""objective_change"": 65, ""obstacle"": 9, ""reservations_expired"": 19}",1
+fresh,95001,revision,True,40,216,977,35.13333333333333,0,,,0.703125,434,0,0,0,"{""initial"": 1, ""objective_change"": 65, ""obstacle"": 9, ""reservations_expired"": 19}",1
+fresh,95001,baseline,True,40,221,983,34.6,0,,,1.453125,985,0,0,0,{},1
+fresh,95002,revision,True,40,208,863,42.94736842105263,0,,,0.59375,403,0,0,0,"{""initial"": 1, ""objective_change"": 67, ""obstacle"": 6, ""reservations_expired"": 17}",1
+fresh,95002,baseline,True,40,206,858,42.31578947368421,0,,,1.03125,862,0,0,0,{},1
+fresh,95002,original,True,40,208,863,42.94736842105263,0,,,0.53125,403,0,0,0,"{""initial"": 1, ""objective_change"": 67, ""obstacle"": 6, ""reservations_expired"": 17}",1
+fresh,95003,baseline,True,40,233,953,40.705882352941174,0,,,1.390625,957,0,0,0,{},0
+fresh,95003,original,True,40,203,892,39.35294117647059,0,,,0.6875,431,0,0,0,"{""initial"": 1, ""objective_change"": 68, ""obstacle"": 11, ""reservations_expired"": 14}",0
+fresh,95003,revision,True,40,203,892,39.35294117647059,0,,,0.703125,431,0,0,0,"{""initial"": 1, ""objective_change"": 68, ""obstacle"": 11, ""reservations_expired"": 14}",0
+fresh,95004,original,True,40,218,941,39.904761904761905,0,,,0.671875,452,0,0,0,"{""initial"": 1, ""objective_change"": 75, ""obstacle"": 10, ""reservations_expired"": 14}",2
+fresh,95004,revision,True,40,218,941,39.904761904761905,0,,,0.65625,452,0,0,0,"{""initial"": 1, ""objective_change"": 75, ""obstacle"": 10, ""reservations_expired"": 14}",2
+fresh,95004,baseline,True,40,202,933,41.095238095238095,0,,,1.171875,933,0,0,0,{},2
+fresh,95005,revision,True,40,197,819,27.214285714285715,0,,,0.53125,391,0,0,0,"{""initial"": 1, ""objective_change"": 62, ""obstacle"": 7, ""reservations_expired"": 19}",0
+fresh,95005,baseline,True,40,223,863,27.214285714285715,0,,,1.125,864,0,0,0,{},0
+fresh,95005,original,True,40,197,819,27.214285714285715,0,,,0.546875,391,0,0,0,"{""initial"": 1, ""objective_change"": 62, ""obstacle"": 7, ""reservations_expired"": 19}",0
+fresh,95006,baseline,True,40,229,988,29.076923076923077,0,,,1.328125,988,0,0,0,{},2
+fresh,95006,original,True,40,220,966,29.23076923076923,0,,,0.6875,428,0,0,0,"{""initial"": 1, ""objective_change"": 68, ""obstacle"": 11, ""reservations_expired"": 14}",2
+fresh,95006,revision,True,40,220,966,29.23076923076923,0,,,0.765625,428,0,0,0,"{""initial"": 1, ""objective_change"": 68, ""obstacle"": 11, ""reservations_expired"": 14}",2
+fresh,95007,original,True,40,214,934,37.54545454545455,0,,,0.578125,405,0,0,0,"{""initial"": 1, ""objective_change"": 65, ""obstacle"": 8, ""reservations_expired"": 17}",2
+fresh,95007,revision,True,40,214,934,37.54545454545455,0,,,0.65625,405,0,0,0,"{""initial"": 1, ""objective_change"": 65, ""obstacle"": 8, ""reservations_expired"": 17}",2
+fresh,95007,baseline,True,40,214,932,38.04545454545455,0,,,1.15625,934,0,0,0,{},2
+fresh,95008,revision,True,40,202,866,34.27777777777778,0,,,0.515625,415,0,0,0,"{""initial"": 1, ""objective_change"": 65, ""obstacle"": 8, ""reservations_expired"": 18}",1
+fresh,95008,baseline,True,40,191,873,34.388888888888886,0,,,1.046875,875,0,0,0,{},1
+fresh,95008,original,True,40,202,866,34.27777777777778,0,,,0.53125,415,0,0,0,"{""initial"": 1, ""objective_change"": 65, ""obstacle"": 8, ""reservations_expired"": 18}",1
+fresh,95009,baseline,True,40,228,997,32.125,0,,,1.296875,997,0,0,0,{},2
+fresh,95009,original,True,40,218,965,30.3125,0,,,0.625,440,0,0,0,"{""initial"": 1, ""objective_change"": 69, ""obstacle"": 5, ""reservations_expired"": 22}",2
+fresh,95009,revision,True,40,218,965,30.3125,0,,,0.640625,440,0,0,0,"{""initial"": 1, ""objective_change"": 69, ""obstacle"": 5, ""reservations_expired"": 22}",2
+fresh,95010,original,True,40,205,885,31.476190476190474,0,,,0.53125,400,0,0,0,"{""initial"": 1, ""objective_change"": 68, ""obstacle"": 6, ""reservations_expired"": 14}",2
+fresh,95010,revision,True,40,205,885,31.476190476190474,0,,,0.5625,400,0,0,0,"{""initial"": 1, ""objective_change"": 68, ""obstacle"": 6, ""reservations_expired"": 14}",2
+fresh,95010,baseline,True,40,204,871,31.666666666666668,0,,,1.109375,872,0,0,0,{},2
+fresh,95011,revision,True,40,227,979,42.90909090909091,0,,,0.65625,468,0,0,0,"{""initial"": 1, ""objective_change"": 69, ""obstacle"": 18, ""reservations_expired"": 15}",1
+fresh,95011,baseline,True,40,228,967,41.54545454545455,0,,,1.203125,970,0,0,0,{},1
+fresh,95011,original,True,40,227,979,42.90909090909091,0,,,0.6875,468,0,0,0,"{""initial"": 1, ""objective_change"": 69, ""obstacle"": 18, ""reservations_expired"": 15}",1
+replay,93000,baseline,True,40,162,728,22.41176470588235,0,,,0.703125,729,0,0,0,{},1
+replay,93000,original,True,40,168,734,22.470588235294116,0,,,0.453125,363,0,0,0,"{""initial"": 1, ""objective_change"": 59, ""obstacle"": 8, ""reservations_expired"": 12}",1
+replay,93000,revision,True,40,168,734,22.470588235294116,0,,,0.40625,363,0,0,0,"{""initial"": 1, ""objective_change"": 59, ""obstacle"": 8, ""reservations_expired"": 12}",1
+replay,93020,original,True,40,200,884,38.8,0,,,0.546875,398,0,0,0,"{""initial"": 1, ""objective_change"": 66, ""obstacle"": 8, ""reservations_expired"": 11, ""vertex_conflict"": 1}",2
+replay,93020,revision,True,40,200,884,38.8,0,,,0.578125,398,0,0,0,"{""initial"": 1, ""objective_change"": 66, ""obstacle"": 8, ""reservations_expired"": 11, ""vertex_conflict"": 1}",2
+replay,93020,baseline,True,40,194,896,38.55,0,,,1.046875,898,0,0,0,{},2
+replay,93099,revision,True,40,210,918,38.611111111111114,0,,,0.59375,401,0,0,0,"{""initial"": 1, ""objective_change"": 66, ""obstacle"": 5, ""reservations_expired"": 17}",1
+replay,93099,baseline,True,40,204,926,38.44444444444444,0,,,1.28125,926,0,0,0,{},1
+replay,93099,original,True,40,210,918,38.611111111111114,0,,,0.640625,401,0,0,0,"{""initial"": 1, ""objective_change"": 66, ""obstacle"": 5, ""reservations_expired"": 17}",1
+replay,93151,baseline,True,40,180,824,35.77272727272727,0,,,0.984375,825,0,0,0,{},1
+replay,93151,original,True,40,180,832,36.13636363636363,0,,,0.5,372,0,0,0,"{""initial"": 1, ""objective_change"": 62, ""obstacle"": 4, ""reservations_expired"": 13}",1
+replay,93151,revision,True,40,180,832,36.13636363636363,0,,,0.515625,372,0,0,0,"{""initial"": 1, ""objective_change"": 62, ""obstacle"": 4, ""reservations_expired"": 13}",1
+replay,93247,original,True,40,240,1011,30.454545454545453,0,,,0.671875,446,0,0,0,"{""initial"": 1, ""objective_change"": 74, ""obstacle"": 4, ""reservations_expired"": 21}",3
+replay,93247,revision,True,40,240,1011,30.454545454545453,0,,,0.71875,446,0,0,0,"{""initial"": 1, ""objective_change"": 74, ""obstacle"": 4, ""reservations_expired"": 21}",3
+replay,93247,baseline,True,40,251,1051,36.54545454545455,0,,,1.46875,1053,0,0,0,{},3
+replay,93337,revision,True,40,203,894,40.333333333333336,0,,,0.515625,392,0,0,0,"{""initial"": 1, ""objective_change"": 66, ""obstacle"": 5, ""reservations_expired"": 14}",2
+replay,93337,baseline,True,40,183,817,37.041666666666664,0,,,1.015625,819,0,0,0,{},2
+replay,93337,original,True,40,203,894,40.333333333333336,0,,,0.546875,392,0,0,0,"{""initial"": 1, ""objective_change"": 66, ""obstacle"": 5, ""reservations_expired"": 14}",2
+replay,93440,baseline,True,40,210,878,31.166666666666668,0,,,1.03125,880,0,0,0,{},2
+replay,93440,original,True,40,199,842,29.666666666666668,0,,,0.609375,401,0,0,0,"{""initial"": 1, ""objective_change"": 66, ""obstacle"": 8, ""reservations_expired"": 15}",2
+replay,93440,revision,True,40,199,842,29.666666666666668,0,,,0.5625,401,0,0,0,"{""initial"": 1, ""objective_change"": 66, ""obstacle"": 8, ""reservations_expired"": 15}",2
+replay,93499,original,True,40,218,891,39.45,0,,,0.625,409,0,0,0,"{""initial"": 1, ""objective_change"": 67, ""obstacle"": 8, ""reservations_expired"": 18}",0
+replay,93499,revision,True,40,218,891,39.45,0,,,0.625,409,0,0,0,"{""initial"": 1, ""objective_change"": 67, ""obstacle"": 8, ""reservations_expired"": 18}",0
+replay,93499,baseline,True,40,191,848,39.35,0,,,1.0625,850,0,0,0,{},0
+historical,60299,revision,True,40,211,962,38.85,0,,,0.8125,661,0,0,0,"{""initial"": 1, ""objective_change"": 68, ""obstacle"": 61, ""reservations_expired"": 9}",1
+historical,60299,baseline,True,40,229,985,38.65,0,,,1.171875,989,0,0,0,{},1
+historical,60299,original,True,40,211,962,38.85,0,,,0.796875,661,0,0,0,"{""initial"": 1, ""objective_change"": 68, ""obstacle"": 61, ""reservations_expired"": 9}",1
+historical,60824,baseline,True,40,195,864,38.21739130434783,0,,,1.15625,898,0,0,0,{},1
+historical,60824,original,True,40,190,862,38.95652173913044,0,,,0.625,427,0,0,0,"{""initial"": 1, ""objective_change"": 69, ""obstacle"": 6, ""reservations_expired"": 15}",1
+historical,60824,revision,True,40,190,862,38.95652173913044,0,,,0.78125,427,0,0,0,"{""initial"": 1, ""objective_change"": 69, ""obstacle"": 6, ""reservations_expired"": 15}",1
+idle_siding,0,original,True,1,16,5,16,0,,,0.015625,6,1,0,0,"{""initial"": 1, ""no_progress"": 1, ""reservations_expired"": 4}",0
+idle_siding,0,revision,True,1,16,5,16,0,,,0.0,6,1,0,0,"{""initial"": 1, ""no_progress"": 1, ""reservations_expired"": 4}",0
+idle_siding,0,baseline,False,0,40,3,,0,,,0.015625,40,0,0,0,{},0
+saturated_cycle,0,revision,False,0,40,0,,0,,,0.0,124,28,0,0,"{""initial"": 1, ""no_progress"": 28, ""reservations_expired"": 2}",0
+saturated_cycle,0,baseline,False,0,40,0,,0,,,0.015625,160,0,0,0,{},0
+saturated_cycle,0,original,False,0,40,0,,0,,,0.015625,124,28,0,0,"{""initial"": 1, ""no_progress"": 28, ""reservations_expired"": 2}",0
+urgent_preemption,0,baseline,True,2,13,13,3,0,,,0.0,13,0,0,0,{},1
+urgent_preemption,0,original,True,2,13,13,3,0,,,0.0,6,0,0,0,"{""initial"": 1, ""objective_change"": 4, ""reservations_expired"": 1}",1
+urgent_preemption,0,revision,True,2,13,13,3,0,,,0.0,6,0,0,0,"{""initial"": 1, ""objective_change"": 4, ""reservations_expired"": 1}",1
+obstacle_invalidation,0,original,True,1,10,10,10,0,,,0.0,4,0,0,0,"{""initial"": 1, ""obstacle"": 1, ""reservations_expired"": 2}",0
+obstacle_invalidation,0,revision,True,1,10,10,10,0,,,0.0,4,0,0,0,"{""initial"": 1, ""obstacle"": 1, ""reservations_expired"": 2}",0
+obstacle_invalidation,0,baseline,True,1,10,10,10,0,,,0.0,10,0,0,0,{},0
+idle_blockers,94400,revision,True,24,358,1146,152.375,0,,,2.234375,1248,102,5,58,"{""cycle_escape"": 58, ""initial"": 1, ""no_progress"": 102, ""objective_change"": 41, ""reservations_expired"": 26, ""vertex_conflict"": 6}",2
+idle_blockers,94400,baseline,True,24,178,894,55.4375,0,,,1.484375,957,0,0,0,{},3
+idle_blockers,94400,original,False,2,360,452,19,0,,,3.484375,2456,295,0,0,"{""initial"": 1, ""no_progress"": 295, ""objective_change"": 11, ""reservations_expired"": 10, ""vertex_conflict"": 1}",2
+idle_blockers,94402,baseline,False,3,360,242,31.333333333333332,0,,,3.9375,2627,0,0,0,{},3
+idle_blockers,94402,original,False,1,360,716,18,0,,,3.90625,2538,310,0,0,"{""initial"": 1, ""no_progress"": 310, ""objective_change"": 10, ""reservations_expired"": 8}",3
+idle_blockers,94402,revision,False,17,360,1289,95.6,0,,,2.34375,1399,124,5,70,"{""cycle_escape"": 70, ""initial"": 1, ""no_progress"": 124, ""objective_change"": 39, ""reservations_expired"": 20, ""vertex_conflict"": 3}",3
+idle_blockers,95500,original,False,1,360,980,18,0,,,3.75,2480,301,0,0,"{""initial"": 1, ""no_progress"": 301, ""objective_change"": 9, ""reservations_expired"": 10}",2
+idle_blockers,95500,revision,False,17,360,1044,90.83333333333333,0,,,2.359375,1402,130,5,74,"{""cycle_escape"": 74, ""initial"": 1, ""no_progress"": 130, ""objective_change"": 39, ""reservations_expired"": 19, ""vertex_conflict"": 3}",2
+idle_blockers,95500,baseline,False,1,360,176,40,0,,,2.984375,2627,0,0,0,{},2
+narrow_aisle,95501,revision,False,12,360,1090,145,0,,,2.96875,1804,178,5,69,"{""cycle_escape"": 69, ""initial"": 1, ""no_progress"": 178, ""objective_change"": 31, ""reservations_expired"": 9, ""vertex_conflict"": 8}",3
+narrow_aisle,95501,baseline,False,1,360,1174,29,0,,,4.890625,2864,0,0,0,{},3
+narrow_aisle,95501,original,False,0,360,741,,0,,,4.671875,2756,334,0,0,"{""initial"": 1, ""no_progress"": 334, ""objective_change"": 8, ""reservations_expired"": 2, ""vertex_conflict"": 1}",3
+higher_count,95502,baseline,True,24,114,730,33.583333333333336,0,,,1.78125,731,0,0,0,{},4
+higher_count,95502,original,True,24,114,730,33.583333333333336,0,,,0.953125,394,0,0,0,"{""initial"": 1, ""objective_change"": 40, ""obstacle"": 3, ""reservations_expired"": 10}",4
+higher_count,95502,revision,True,24,114,730,33.583333333333336,0,,,0.96875,394,0,0,0,"{""initial"": 1, ""objective_change"": 40, ""obstacle"": 3, ""reservations_expired"": 10}",4
+dense_obstacles,95503,original,True,24,157,696,39.6,0,,,0.53125,363,0,0,0,"{""initial"": 1, ""objective_change"": 46, ""obstacle"": 26, ""reservations_expired"": 7}",4
+dense_obstacles,95503,revision,True,24,157,696,39.6,0,,,0.546875,363,0,0,0,"{""initial"": 1, ""objective_change"": 46, ""obstacle"": 26, ""reservations_expired"": 7}",4
+dense_obstacles,95503,baseline,True,24,158,652,37.4,0,,,0.859375,655,0,0,0,{},4
+urgent_bursts,95504,revision,True,24,100,627,33.833333333333336,0,,,0.59375,382,0,0,0,"{""initial"": 1, ""objective_change"": 42, ""obstacle"": 8, ""reservations_expired"": 8}",0
+urgent_bursts,95504,baseline,True,24,99,615,33.44444444444444,0,,,0.90625,617,0,0,0,{},0
+urgent_bursts,95504,original,True,24,100,627,33.833333333333336,0,,,0.59375,382,0,0,0,"{""initial"": 1, ""objective_change"": 42, ""obstacle"": 8, ""reservations_expired"": 8}",0

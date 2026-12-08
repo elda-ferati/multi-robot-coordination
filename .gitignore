@@ -12,3 +12,11 @@ venv/
 # Operating system files
 .DS_Store
 Thumbs.db
+
+# Local submission archives and retained GUI snapshots
+*.zip
+/gui_backup.py
+/gui_before_final.py
+/gui_previous.py
+/gui_with_comparison.py
+/src/cooperative_simulation_backup.py
